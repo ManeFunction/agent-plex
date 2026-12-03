@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-03
 ### Added
 - One-shot answers (`plex "question"`) are saved to the history too, so you can reopen them with `plex -r` or in the
   chat. Set `save_one_shot = false` in `config.toml` to skip them.
