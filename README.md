@@ -2,7 +2,14 @@
 
 A fast, good-looking [Perplexity](https://www.perplexity.ai/) chat for your terminal: researched answers with sources, streamed live, with chat history.
 
-It uses Perplexity's [Agent API](https://docs.perplexity.ai/) (`/v1/agent`). Perplexity subscription plan is **not** required. The package is called `agent-plex`; the command it installs is `plex`.
+```
+brew install manefunction/tap/agent-plex
+```
+```
+pip install agent-plex
+```
+
+plex uses Perplexity's [Agent API](https://docs.perplexity.ai/) (`/v1/agent`). You **don't** need a Perplexity subscription. The package is called `agent-plex`; the command it installs is `plex`.
 
 > The API is billed per use with an API key. A Perplexity Pro subscription doesn't cover it. A typical `fast` answer costs about $0.002, and plex shows the cost under every answer.
 
@@ -33,30 +40,24 @@ Perplexity is mainly a search-and-summarize engine, and plex is your door to it 
 
 ## Installation
 
-**agent-plex** is available from a variety of sources.
-`pip` or `brew` is recommended, because they have a convenient way to manage updates automatically.
-It needs Python 3.11 or newer.
+Install **agent-plex** with `brew` or `pip` if you can: they also keep it up to date.
 
-1) **pip (Recommended for everyone with a Python environment)**
-    - You can check if you have Python installed by running `python --version` in the Terminal or cmd.
-    - For Mac and Linux users, there is a high chance that you already have Python installed on your system.
-    - For Windows users, you can download Python from the [official website](https://www.python.org/downloads/).
-    - After confirmation, install **agent-plex** through the [PyPI](https://pypi.org/project/agent-plex) package
-      manager, typing `pip install agent-plex` in the Terminal. For Mac users, you may need to use `pip3`
-      instead of `pip`. The package is called `agent-plex`; the command it installs is `plex`.
+1) **brew (Recommended for Mac and Linux users)**
+    - Run `brew tap manefunction/tap && brew trust manefunction/tap` in your terminal to add my tap (app source), if you haven't already.
+    - Run `brew install agent-plex` to install the app.
     - Verify the installation with `plex --version`.
-    - You are perfect, you can use the app with `plex` from any folder in your system.
-2) **brew (Recommended for Mac and Linux users)**
-    - Type `brew tap manefunction/tap` in your Terminal to add my custom tap (app source) to your brew sources,
-      if you haven't already.
-    - Type `brew install agent-plex` to install the application itself.
+    - That's it: run `plex` from any folder.
+2) **pip (Recommended for everyone with a Python environment)**
+    - Check that you have Python 3.11 or newer: run `python --version` in your terminal. Mac and Linux usually have
+      it already; on Windows, get it from the [official website](https://www.python.org/downloads/).
+    - Run `pip install agent-plex` to install the app from [PyPI](https://pypi.org/project/agent-plex). On a Mac you
+      may need `pip3` instead of `pip`. The package is called `agent-plex`; the command is `plex`.
     - Verify the installation with `plex --version`.
-    - You are perfect, you can use the app with `plex` from any folder in your system.
-3) **Python package (manual installation, for advanced users)**
+    - That's it: run `plex` from any folder.
+3) **From source (for advanced users)**
     - Clone the repository or download the source code from GitHub.
-    - Go to the folder with the code in your Terminal.
-    - Run `pip install .` to install `agent-plex` to your system.
-    - Run `plex --version` to verify the install.
+    - Go to the folder with the code in your terminal and run `pip install .`
+    - Verify the installation with `plex --version`.
 
 ## Usage
 
@@ -132,21 +133,14 @@ Type `/` to see suggestions, then press `tab` to complete.
 | `~/.local/share/plex/state.json` | last used effort, model, reasoning effort, search and theme, plus the model last seen for each effort level |
 | `~/.config/plex/config.toml` | optional defaults (see below) |
 
-```toml
-# ~/.config/plex/config.toml
-effort = "fast"
-# model = "perplexity/sonar"
-# reasoning = "medium"     # reasoning effort in model mode: minimal … max
-# search = true
-# theme = "terminal"
-# max_steps = 5            # research steps in model mode
-# keep_days = 64           # delete conversations not updated in this many days; 0 keeps them forever
-# instructions = "..."     # custom system prompt
-```
-
 ### Themes
 
-`terminal` (the default), `terminal-coral`, `terminal-green` and `terminal-violet` keep your terminal's own background, text and palette and add a single accent color. `terminal` takes its accent from the terminal palette too, so it fits any color scheme, light or dark. `matrix` is `terminal-green` with dim digital rain falling behind the chat. The rain never runs through text and pauses while the terminal window is in the background. The others are `tokyo-night`, `catppuccin-mocha`, `dracula` and `gruvbox`.
+| Theme | Description |
+| --- | --- |
+| `terminal` (default) | Your terminal's own background, text and palette, accent included, so it fits any color scheme, light or dark |
+| `terminal-coral`, `terminal-green`, `terminal-violet` | Your terminal's own background, text and palette, plus a single accent color |
+| `tokyo-night`, `catppuccin-mocha`, `dracula`, `gruvbox` | Full-color themes with their own palettes |
+| `matrix` | Mostly just a gimmick. `terminal-green` with dim digital rain falling behind the chat. |
 
 Each theme is one TOML file, named after the theme. The bundled ones live in [`src/plex_cli/themes/`](https://github.com/ManeFunction/agent-plex/tree/main/src/plex_cli/themes). To add your own, put a file in `~/.config/plex/themes/` (`$XDG_CONFIG_HOME/plex/themes/` if that's set, on Linux and macOS alike). plex creates this folder the first time you open the chat UI (one-shot questions don't), with an empty `PUT_YOUR_THEMES_HERE` file in it. Your themes are loaded alongside the bundled ones and show up in `/theme` the next time plex starts. A file with the same name as a bundled theme replaces it. Files with mistakes are skipped, and plex tells you why at startup.
 
@@ -179,10 +173,14 @@ dark = true             # false for light themes
 border = "#88C0D0"
 ```
 
-## Credits
+## Notes
 
-Built on the [Perplexity Python SDK](https://github.com/perplexityai/perplexity-py), [Textual](https://textual.textualize.io/) and [Rich](https://github.com/Textualize/rich).
-This is an unofficial client and is not affiliated with Perplexity AI.
+plex is built on the [Perplexity Python SDK](https://github.com/perplexityai/perplexity-py), [Textual](https://textual.textualize.io/) and [Rich](https://github.com/Textualize/rich).
+It is an unofficial client and is not affiliated with Perplexity AI.
+
+## Author
+
+agent-plex is made by Ilia Petrov-Komotskii ([Mane Function](https://github.com/ManeFunction)). If it saves you time, you can [support it on GitHub Sponsors](https://github.com/sponsors/ManeFunction).
 
 ## Repository info
 
