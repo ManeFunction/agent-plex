@@ -271,3 +271,48 @@ def test_keep_days_setting():
     for bad in (-1, "30", True, 1.5):
         with pytest.raises(ConfigError, match="keep_days"):
             settings_from({"keep_days": bad})
+
+
+def _answering_run_turn(client, session, settings, r, question):
+    session.commit(Turn(question, "answer"))
+    return True
+
+
+def test_one_shot_answers_are_saved_unless_turned_off(tmp_path, monkeypatch):
+    cli = _one_shot_cli(monkeypatch, tmp_path)
+    monkeypatch.setattr(cli, "run_turn", _answering_run_turn)
+    assert cli.main(["hi"]) == 0
+    assert [i.title for i in Store(tmp_path).list()] == ["hi"]
+
+    monkeypatch.setattr(cli, "load_file_config", lambda: {"save_one_shot": False})
+    assert cli.main(["again"]) == 0
+    assert [i.title for i in Store(tmp_path).list()] == ["hi"]
+
+
+def test_save_one_shot_setting():
+    assert Settings().save_one_shot is True
+    assert settings_from({"save_one_shot": False}).save_one_shot is False
+    with pytest.raises(ConfigError, match="save_one_shot"):
+        settings_from({"save_one_shot": "no"})
+
+
+def test_one_shot_prunes_while_the_answer_streams(tmp_path, monkeypatch):
+    import threading
+
+    old = Session(id="old", updated_at=1.0)
+    old.turns.append(Turn("q", "a"))
+    Store(tmp_path).save(old)
+    cli = _one_shot_cli(monkeypatch, tmp_path)
+    pruned, during = threading.Event(), []
+
+    real_prune = Store.prune
+    monkeypatch.setattr(Store, "prune", lambda self, days: (real_prune(self, days), pruned.set())[0])
+
+    def run_turn(*a):
+        during.append(pruned.wait(5))
+        return _answering_run_turn(*a)
+
+    monkeypatch.setattr(cli, "run_turn", run_turn)
+    assert cli.main(["hi"]) == 0
+    assert during == [True]
+    assert [i.title for i in Store(tmp_path).list()] == ["hi"]

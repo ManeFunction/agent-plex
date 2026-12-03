@@ -80,6 +80,7 @@ class Settings:
     max_steps: int = 5
     theme: str = DEFAULT_THEME
     keep_days: int = DEFAULT_KEEP_DAYS
+    save_one_shot: bool = True  # save `plex "question"` answers to the history too
     # Last model seen serving each effort level: {level: {"model", "version", "at"}}.
     seen: dict[str, dict] = field(default_factory=dict)
 
@@ -163,6 +164,10 @@ def _apply(s: Settings, cfg: dict, source: str) -> None:
         if not isinstance(cfg["search"], bool):
             raise ConfigError(f"Invalid search {cfg['search']!r} in {source}; use true or false")
         s.search = cfg["search"]
+    if "save_one_shot" in cfg:
+        if not isinstance(cfg["save_one_shot"], bool):
+            raise ConfigError(f"Invalid save_one_shot {cfg['save_one_shot']!r} in {source}; use true or false")
+        s.save_one_shot = cfg["save_one_shot"]
     if cfg.get("instructions"):
         s.instructions = cfg["instructions"]
     if "max_steps" in cfg:

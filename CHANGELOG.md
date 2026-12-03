@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- One-shot answers (`plex "question"`) are saved to the history too, so you can reopen them with `plex -r` or in the
+  chat. Set `save_one_shot = false` in `config.toml` to skip them.
+
+### Changed
+- One-shot questions delete conversations older than `keep_days` while the answer is on its way, instead of before
+  sending the question.
 
 ## [1.0.0] - 2026-11-21
 ### Added

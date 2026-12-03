@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import getpass
 import sys
+import threading
 from pathlib import Path
 
 from . import __version__, auth
@@ -128,6 +129,13 @@ def _newer_unreadable(store: Store, sid: str | None) -> Path | None:
     return newest if sid is None or mtime(newest) > mtime(store.path(sid)) else None
 
 
+def _prune(store: Store, keep_days: int) -> None:
+    try:
+        store.prune(keep_days)
+    except OSError:
+        pass  # cleaning up old conversations is best effort
+
+
 # --- main -------------------------------------------------------------------------
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -190,7 +198,8 @@ def main(argv: list[str] | None = None) -> int:
         settings.search = False
 
     store = Store(SESSIONS_DIR)
-    store.prune(settings.keep_days)
+    if not args.question and sys.stdin.isatty():  # the chat UI; one-shot prunes while it waits
+        _prune(store, settings.keep_days)
     session = Session()
     if args.resume or args.open:
         if args.resume:
@@ -220,8 +229,15 @@ def main(argv: list[str] | None = None) -> int:
         if not api_key:
             r.error("No API key. Run `plex auth login` or set PERPLEXITY_API_KEY.")
             return 2
-        ok = run_turn(Client(api_key), session, settings, r, question)
-        if ok and (args.resume or args.open):
+        # Old conversations are deleted while the answer is on its way, so a quick question
+        # doesn't wait for the history folder to be read first.
+        pruning = threading.Thread(target=_prune, args=(store, settings.keep_days), daemon=True)
+        pruning.start()
+        try:
+            ok = run_turn(Client(api_key), session, settings, r, question)
+        finally:
+            pruning.join()
+        if ok and (settings.save_one_shot or args.resume or args.open):
             try:
                 store.save(session)
             except OSError as e:
