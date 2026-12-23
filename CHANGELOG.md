@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.2.0] - 2026-12-23
 ### Added
 - New `snow` theme: white, cyan and light blue snowflakes slowly falling behind the chat. Your own themes can use it too,
   with `effect = "snow"`.
