@@ -1,0 +1,5 @@
+# Your terminal's own background and text, with snow falling in the background.
+terminal = true
+accent = "#5FD7E8"      # icy cyan
+secondary = "#8EC5FF"   # light blue: your messages, key hints
+effect = "snow"         # animated background; see tui/effects.py

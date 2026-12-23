@@ -25,7 +25,7 @@ USER_THEMES_PLACEHOLDER = "PUT_YOUR_THEMES_HERE"
 @dataclass
 class PlexTheme(Theme):
     effect: str | None = None
-    """An animated background from effects.py, e.g. "rain"."""
+    """An animated background from effects.py, "rain" or "snow"."""
 
 
 _THEME_KEYS = {f.name for f in fields(PlexTheme)} - {"name", "ansi"}

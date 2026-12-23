@@ -17,7 +17,7 @@ from textual.widgets.option_list import Option
 from ..client import Source
 from ..config import Settings
 from .commands import COMMANDS, lookup
-from .effects import RainBackdrop
+from .effects import EffectBackdrop
 
 SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
 
@@ -30,7 +30,7 @@ def domain(url: str) -> str:
     return host.removeprefix("www.")
 
 
-class Welcome(RainBackdrop, Static):
+class Welcome(EffectBackdrop, Static):
     def __init__(self, settings: Settings) -> None:
         super().__init__(id="welcome")
         self.settings = settings  # read on each render, so it follows /preset and /model

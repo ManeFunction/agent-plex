@@ -352,7 +352,7 @@ async def test_only_theme_files_offered(tmp_path):
         assert set(app.available_themes) == {p.stem for p in BUNDLED_THEMES_DIR.glob("*.toml")}
         names = list(app.available_themes)
         assert names[:4] == ["terminal", "terminal-coral", "terminal-green", "terminal-violet"]
-        assert names[-1] == "matrix"  # effect themes last
+        assert names[-2:] == ["matrix", "snow"]  # effect themes last
         assert app.theme == "terminal"  # the default
         app.theme = "terminal-coral"
         await pilot.pause()
@@ -406,6 +406,42 @@ async def test_matrix_theme_runs_rain_only_while_selected(tmp_path):
                        for ch in "ｱｳｴｵｶｷ")
 
 
+@pytest.mark.asyncio
+async def test_snow_theme_replaces_rain(tmp_path):
+    from plex_cli.tui.effects import FLAKES, GLYPHS
+
+    app = make_app(tmp_path)
+    async with app.run_test(size=(100, 40)) as pilot:
+        def chat_text():
+            chat = app.query_one("#main")
+            return "".join(line.text for line in chat.render_lines(chat.region.reset_offset))
+
+        app.theme = "matrix"
+        await pilot.pause()
+        app.theme = "snow"
+        await pilot.pause(0.5)
+        assert app.backdrop.animating
+        text = chat_text()
+        assert set(FLAKES) <= set(text)
+        assert not set(text) & (set(GLYPHS) - set(FLAKES))  # no rain left over
+
+        app.theme = "terminal"
+        await pilot.pause()
+        assert not app.backdrop.active and not set(FLAKES) & set(chat_text())
+
+
+def test_snow_falls_and_keeps_its_density():
+    from plex_cli.tui.effects import SnowField
+
+    field = SnowField()
+    field.resize(80, 24)
+    count = len(field._flakes)
+    for _ in range(500):  # long enough for every flake to land and come back
+        field.tick()
+    assert len(field._flakes) == count
+    assert all(0 <= f.y < 24 for f in field._flakes)
+
+
 def test_user_themes_dir_is_created_with_placeholder(tmp_path, monkeypatch):
     from plex_cli.tui import themes as mod
 
@@ -426,10 +462,10 @@ def test_user_themes_dir_is_created_with_placeholder(tmp_path, monkeypatch):
 def test_unknown_effect_is_reported(tmp_path):
     from plex_cli.tui.themes import load_themes
 
-    (tmp_path / "fx.toml").write_text('terminal = true\neffect = "snow"\n')
+    (tmp_path / "fx.toml").write_text('terminal = true\neffect = "confetti"\n')
     themes, problems = load_themes(tmp_path)
     assert "fx" not in {t.name for t in themes}
-    assert "unknown effect 'snow'" in problems[0]
+    assert "unknown effect 'confetti'" in problems[0]
 
 
 @pytest.mark.asyncio

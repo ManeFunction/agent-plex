@@ -141,6 +141,7 @@ Type `/` to see suggestions, then press `tab` to complete.
 | `terminal-coral`, `terminal-green`, `terminal-violet` | Your terminal's own background, text and palette, plus a single accent color |
 | `tokyo-night`, `catppuccin-mocha`, `dracula`, `gruvbox` | Full-color themes with their own palettes |
 | `matrix` | Mostly just a gimmick. `terminal-green` with dim digital rain falling behind the chat. |
+| `snow` | Another gimmick, but a cozy one. Your terminal's own background with white, cyan and light blue snow falling behind the chat. |
 
 Each theme is one TOML file, named after the theme. The bundled ones live in [`src/plex_cli/themes/`](https://github.com/ManeFunction/agent-plex/tree/main/src/plex_cli/themes). To add your own, put a file in `~/.config/plex/themes/` (`$XDG_CONFIG_HOME/plex/themes/` if that's set, on Linux and macOS alike). plex creates this folder the first time you open the chat UI (one-shot questions don't), with an empty `PUT_YOUR_THEMES_HERE` file in it. Your themes are loaded alongside the bundled ones and show up in `/theme` the next time plex starts. A file with the same name as a bundled theme replaces it. Files with mistakes are skipped, and plex tells you why at startup.
 
@@ -150,7 +151,7 @@ A terminal-style theme needs just an accent:
 # ~/.config/plex/themes/terminal-teal.toml
 terminal = true       # use the terminal's own background, text and palette
 accent = "#2AA198"    # any hex color, or a terminal color like "ansi_cyan"
-# effect = "rain"     # optional animated background (the one `matrix` uses)
+# effect = "snow"     # optional animated background ("rain" is the one `matrix` uses)
 ```
 
 A full-color theme sets its own colors (`primary` is required, the rest are optional):
