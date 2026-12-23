@@ -1,6 +1,6 @@
 # agent-plex
 
-A fast, good-looking [Perplexity](https://www.perplexity.ai/) chat for your terminal: researched answers with sources, streamed live, with chat history.
+A fast and good-looking [Perplexity](https://www.perplexity.ai/) chat for your terminal. You ask, it researches and streams the answer live, with sources, and keeps the chat history.
 
 ```
 brew install manefunction/tap/agent-plex
@@ -9,49 +9,48 @@ brew install manefunction/tap/agent-plex
 pip install agent-plex
 ```
 
-plex uses Perplexity's [Agent API](https://docs.perplexity.ai/) (`/v1/agent`). You **don't** need a Perplexity subscription. The package is called `agent-plex`; the command it installs is `plex`.
+plex works through Perplexity's [Agent API](https://docs.perplexity.ai/) (`/v1/agent`), so you **don't** need a Perplexity subscription. The package is called `agent-plex`, but the command it installs is just `plex`.
 
-> The API is billed per use with an API key. A Perplexity Pro subscription doesn't cover it. A typical `fast` answer costs about $0.002, and plex shows the cost under every answer.
+> The API is billed per use with an API key, and a Perplexity Pro subscription doesn't cover it. But a typical `fast` answer costs about $0.002, and plex shows the cost under every answer, so you always know what you pay for.
 
-You can use it as a full-featured shell with a familiar UI and commands, similar to other popular agentic CLIs like Claude Code or OpenCode.
+You can use it as a full-featured shell. The UI and commands should feel familiar if you've used other popular agentic CLIs, like Claude Code or OpenCode.
 ![](https://raw.githubusercontent.com/wiki/ManeFunction/agent-plex/shell-ui.png)
 
-Or you can get quick answers right in the terminal, without interrupting your work or switching tools.
+Or you can just ask a quick question right in the terminal and get the answer in place, without interrupting your work or switching to another tool.
 ![](https://raw.githubusercontent.com/wiki/ManeFunction/agent-plex/in-place-answer.png)
 
-The main difference with plex is that it's built for quick use, spending minimal time and tokens.
-Big harnesses use more than 10K tokens on every first message just to "set up" the model.
-Perplexity is mainly a search-and-summarize engine, and plex is your door to it with nothing in between.
+So why not just use one of those big harnesses? Because they spend more than 10K tokens on every first message only to "set up" the model, and that is unnecessary when all you want is a quick answer.
+Perplexity is mainly a search-and-summarize engine, and **plex is your door to it with nothing in between**, built for quick use with minimal time and tokens spent.
 
 > [!IMPORTANT]
-> Because of this design, Perplexity doesn't store your context on the server side,
-> and every new message in a chat resends the whole history, which increases the cost.
-> It's not meant for long conversations.
+> This design has a downside: Perplexity doesn't store your context on the server side,
+> so every new message in a chat resends the whole history, and the cost grows with it.
+> You can continue a chat, of course, but plex is not meant for long conversations.
 
 ## Features
 
-- Chat UI with streamed answers, inline source citations and the cost of every answer.
-- One-shot mode for scripts: `plex "question"`, and piped input is appended to the question.
-- Effort presets from `fast` to `ultra`, or pick a specific model and its reasoning effort.
-- Saved conversations: reopen the last one, search by id or title, rename, delete, or clear everything.
-- History sidebar, command palette, `/commands` with tab completion, copy the last answer.
-- Themes: ones that keep your terminal's own colors, a few full-color ones, and your own as a small TOML file.
-- Your API key is stored in a file only you can read, or taken from `PERPLEXITY_API_KEY`.
+- Chat UI with streamed answers, inline source citations and the cost under every answer.
+- One-shot mode, handy for scripts: `plex "question"`. You can also pipe something in, and it will be appended to the question.
+- Effort presets from `fast` to `ultra`, or you can pick a specific model and its reasoning effort yourself.
+- Saved conversations: reopen the last one, find one by id or title, rename, delete, or clear everything at once.
+- History sidebar, command palette, `/commands` with tab completion, and a command to copy the last answer.
+- Themes: some keep your terminal's own colors, a few are full-color, and you can add your own with a small TOML file.
+- Your API key is stored in a file that only you can read, or taken from `PERPLEXITY_API_KEY` if you prefer that.
 
 ## Installation
 
-Install **agent-plex** with `brew` or `pip` if you can: they also keep it up to date.
+I recommend installing **agent-plex** with `brew` or `pip` if you can, because then it's easy to keep it up to date.
 
 1) **brew (Recommended for Mac and Linux users)**
-    - Run `brew tap manefunction/tap && brew trust manefunction/tap` in your terminal to add my tap (app source), if you haven't already.
+    - Run `brew tap manefunction/tap && brew trust manefunction/tap` in your terminal to add my tap (app source), if you haven't done it already.
     - Run `brew install agent-plex` to install the app.
     - Verify the installation with `plex --version`.
     - That's it: run `plex` from any folder.
 2) **pip (Recommended for everyone with a Python environment)**
-    - Check that you have Python 3.11 or newer: run `python --version` in your terminal. Mac and Linux usually have
-      it already; on Windows, get it from the [official website](https://www.python.org/downloads/).
+    - First of all, check that you have Python 3.11 or newer: run `python --version` in your terminal. Mac and Linux
+      usually have it already, and on Windows you can get it from the [official website](https://www.python.org/downloads/).
     - Run `pip install agent-plex` to install the app from [PyPI](https://pypi.org/project/agent-plex). On a Mac you
-      may need `pip3` instead of `pip`. The package is called `agent-plex`; the command is `plex`.
+      may need `pip3` instead of `pip`. And remember that the package is `agent-plex`, but the command is `plex`.
     - Verify the installation with `plex --version`.
     - That's it: run `plex` from any folder.
 3) **From source (for advanced users)**
@@ -67,7 +66,7 @@ Install **agent-plex** with `brew` or `pip` if you can: they also keep it up to 
 plex auth login           # paste a key from https://www.perplexity.ai/account/api
 ```
 
-This works like opencode: the key is stored in `~/.local/share/plex/auth.json` with mode `600`. You can also just start `plex`, and it will ask for a key the first time. `PERPLEXITY_API_KEY` in the environment takes precedence over the stored key.
+It works the same way as in OpenCode: the key is stored in `~/.local/share/plex/auth.json` with mode `600`. Or you can skip this step and just start `plex`, it will ask for a key the first time. If you have `PERPLEXITY_API_KEY` in the environment, it takes precedence over the stored key.
 
 | Command | |
 |---|---|
@@ -105,7 +104,7 @@ plex -m openai/gpt-6-luna -e high "…"  # a specific model and its effort
 
 ### Commands
 
-Type `/` to see suggestions, then press `tab` to complete.
+Type `/` to see the suggestions, then press `tab` to complete the one you need.
 
 | Command | |
 |---|---|
@@ -137,15 +136,19 @@ Type `/` to see suggestions, then press `tab` to complete.
 
 | Theme | Description |
 | --- | --- |
-| `terminal` (default) | Your terminal's own background, text and palette, accent included, so it fits any color scheme, light or dark |
+| `terminal` (default) | Your terminal's own background, text and palette, even the accent, so it fits any color scheme you have, light or dark |
 | `terminal-coral`, `terminal-green`, `terminal-violet` | Your terminal's own background, text and palette, plus a single accent color |
 | `tokyo-night`, `catppuccin-mocha`, `dracula`, `gruvbox` | Full-color themes with their own palettes |
-| `matrix` | Mostly just a gimmick. `terminal-green` with dim digital rain falling behind the chat. |
-| `snow` | Another gimmick, but a cozy one. Your terminal's own background with white, cyan and light blue snow falling behind the chat. |
+| `matrix` | Mostly just a gimmick: `terminal-green` with dim digital rain falling behind the chat. |
+| `snow` | Another gimmick, but a cozy one: your terminal's own background with white, cyan and light blue snow falling behind the chat. |
 
-Each theme is one TOML file, named after the theme. The bundled ones live in [`src/plex_cli/themes/`](https://github.com/ManeFunction/agent-plex/tree/main/src/plex_cli/themes). To add your own, put a file in `~/.config/plex/themes/` (`$XDG_CONFIG_HOME/plex/themes/` if that's set, on Linux and macOS alike). plex creates this folder the first time you open the chat UI (one-shot questions don't), with an empty `PUT_YOUR_THEMES_HERE` file in it. Your themes are loaded alongside the bundled ones and show up in `/theme` the next time plex starts. A file with the same name as a bundled theme replaces it. Files with mistakes are skipped, and plex tells you why at startup.
+Each theme is just one TOML file, named after the theme. The bundled ones live in [`src/plex_cli/themes/`](https://github.com/ManeFunction/agent-plex/tree/main/src/plex_cli/themes), so you can use them as examples.
 
-A terminal-style theme needs just an accent:
+To add your own, put a file in `~/.config/plex/themes/` (or `$XDG_CONFIG_HOME/plex/themes/` if that's set, the same on Linux and macOS). You don't need to create this folder yourself, plex does it the first time you open the chat UI (but not for one-shot questions) and leaves an empty `PUT_YOUR_THEMES_HERE` file in it, so it's hard to miss.
+
+Your themes are loaded together with the bundled ones and show up in `/theme` the next time plex starts. If your file has the same name as a bundled theme, it replaces that theme. And if there is a mistake in a file, plex skips it and tells you why at startup.
+
+For a terminal-style theme you only need an accent:
 
 ```toml
 # ~/.config/plex/themes/terminal-teal.toml
@@ -154,7 +157,7 @@ accent = "#2AA198"    # any hex color, or a terminal color like "ansi_cyan"
 # effect = "snow"     # optional animated background ("rain" is the one `matrix` uses)
 ```
 
-A full-color theme sets its own colors (`primary` is required, the rest are optional):
+A full-color theme sets its own colors. Only `primary` is required, everything else is optional:
 
 ```toml
 # ~/.config/plex/themes/my-theme.toml
@@ -177,11 +180,11 @@ border = "#88C0D0"
 ## Notes
 
 plex is built on the [Perplexity Python SDK](https://github.com/perplexityai/perplexity-py), [Textual](https://textual.textualize.io/) and [Rich](https://github.com/Textualize/rich).
-It is an unofficial client and is not affiliated with Perplexity AI.
+It's an unofficial client, and it is not affiliated with Perplexity AI in any way.
 
 ## Author
 
-agent-plex is made by Ilia Petrov-Komotskii ([Mane Function](https://github.com/ManeFunction)). If it saves you time, you can [support it on GitHub Sponsors](https://github.com/sponsors/ManeFunction).
+I'm Ilia Petrov-Komotskii ([Mane Function](https://github.com/ManeFunction)), and I made agent-plex. If it saves you some time, you can [support it on GitHub Sponsors](https://github.com/sponsors/ManeFunction).
 
 ## Repository info
 
